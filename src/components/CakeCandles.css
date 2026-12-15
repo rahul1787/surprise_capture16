@@ -1,0 +1,22 @@
+/* candles sit on the cake photo, under the flame canvas. Each one drops onto the frosting from above and settles with a small
+   spring bounce (same feel as the earlier version: spring, stiffness 90 / damping 11). */
+.cake-candles { position: absolute; inset: 0; pointer-events: none; transition: filter .9s ease; }
+.cake-candle { position: absolute; display: block; opacity: 0; transform: translateY(-90%); will-change: transform, opacity;
+  transition: opacity .35s ease-out, transform .9s cubic-bezier(.3, 1.5, .5, 1); user-select: none; -webkit-user-drag: none; }
+.cake-candle.on { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .cake-candle { transition: none; transform: none; } }
+
+.cake-candles{position:absolute;inset:0;pointer-events:none}
+.pastel-candle{position:absolute;opacity:0;transform:translateY(-35%);transition:opacity .22s ease-out,transform .22s ease-out;border-radius:45% 45% 25% 25%/5% 5% 3% 3%;filter:drop-shadow(2px 3px 2px #3a140066)}
+.pastel-candle.on{opacity:1;transform:none}
+.pastel-candle::before{content:'';position:absolute;left:44%;bottom:calc(100% - 2px);width:12%;min-width:1.5px;height:14%;border-radius:2px;background:linear-gradient(#1c0f08,#6b4a33 60%,#e8d9c4)}
+.pastel-candle::after{content:'';position:absolute;left:0;top:-1px;width:100%;height:5%;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,#d9b98e,#fff6e6 65%)}
+.cake-teddy{position:absolute;width:30%;z-index:6;pointer-events:none}
+.cake-teddy img{display:block;width:100%}
+
+.glow-stars{position:fixed;inset:0;pointer-events:none}
+.glow-star{position:absolute;top:0;width:40px;margin-left:-20px;transform-origin:50% 0;animation:glowSway ease-in-out infinite alternate}
+.glow-star::before{content:'';position:absolute;left:19.5px;top:0;bottom:0;width:1px;background:linear-gradient(#e7c98a11,#e7c98aaa)}
+.glow-star b{position:absolute;left:0;width:40px;top:100%;margin-top:-6px;text-align:center;line-height:1;font-weight:400;color:#ffe9b0;text-shadow:0 0 6px #fff3cc,0 0 16px #ffc85a,0 0 34px #ffab2e;animation:glowTwinkle 2.2s ease-in-out infinite alternate}
+@keyframes glowSway{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+@keyframes glowTwinkle{from{opacity:.6;transform:scale(.88)}to{opacity:1;transform:scale(1.08)}}
